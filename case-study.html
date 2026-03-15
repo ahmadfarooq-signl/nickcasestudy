@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study — Nick FarrenKopf | SIGNL Media</title>
+<meta name="description" content="How SIGNL Media helped Nick FarrenKopf establish industry authority on LinkedIn — 10k monthly impressions, 400k interactions, 3 major collaborations.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --forest: #0D1F14;
+  --moss: #1A4D2E;
+  --sage: #6B9E74;
+  --mint: #A8D5B5;
+  --parchment: #EDE0C8;
+  --off-white: #F4F0E8;
+  --dark: #080F0A;
+  --serif: 'DM Serif Display', serif;
+  --sans: 'Outfit', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--off-white); color: var(--forest); font-family: var(--sans); }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(244,240,232,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(13,31,20,0.1);
+  padding: 0 40px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-text { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 3px; color: var(--forest); }
+.logo-sub { font-size: 7px; letter-spacing: 5px; color: var(--sage); display: block; margin-top: 1px; }
+.nav-back { font-size: 12px; font-weight: 500; color: var(--sage); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+.nav-back:hover { color: var(--forest); }
+
+/* HERO */
+.hero {
+  min-height: 70vh;
+  background: var(--dark);
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(168,213,181,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(168,213,181,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-glow {
+  position: absolute; top: -100px; right: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26,77,46,0.3) 0%, transparent 65%);
+}
+.hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; width: 100%; }
+.hero-label { font-size: 11px; font-weight: 500; letter-spacing: 5px; color: var(--sage); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.hero-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--sage); }
+.hero-title { font-family: var(--serif); font-size: clamp(40px, 6vw, 76px); line-height: 1.05; color: var(--parchment); margin-bottom: 24px; }
+.hero-title em { color: var(--mint); font-style: italic; }
+.hero-sub { font-size: 18px; font-weight: 300; color: rgba(237,224,200,0.6); line-height: 1.7; max-width: 560px; margin-bottom: 48px; }
+.hero-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-tag { font-size: 11px; font-weight: 500; letter-spacing: 2px; color: var(--sage); border: 1px solid rgba(107,158,116,0.3); padding: 6px 14px; }
+
+/* STATS BAR */
+.stats-bar {
+  background: var(--forest);
+  padding: 0 40px;
+}
+.stats-inner {
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  border-left: 1px solid rgba(168,213,181,0.1);
+}
+.stat-item {
+  padding: 36px 28px;
+  border-right: 1px solid rgba(168,213,181,0.1);
+  border-bottom: 1px solid rgba(168,213,181,0.1);
+}
+.stat-num { font-family: var(--serif); font-size: 40px; color: var(--mint); line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 10px; font-weight: 500; letter-spacing: 2px; color: var(--sage); text-transform: uppercase; }
+
+/* BODY */
+.body-wrap { max-width: 900px; margin: 0 auto; padding: 80px 40px; }
+
+.section { margin-bottom: 72px; }
+.section-label { font-size: 10px; font-weight: 600; letter-spacing: 5px; color: var(--sage); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.section-label::before { content: ''; display: block; width: 16px; height: 1px; background: var(--sage); }
+.section-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 44px); color: var(--forest); line-height: 1.15; margin-bottom: 20px; }
+.section-title em { color: var(--moss); font-style: italic; }
+.body-text { font-size: 16px; font-weight: 300; color: rgba(13,31,20,0.75); line-height: 1.85; margin-bottom: 16px; }
+.body-text b { font-weight: 500; color: var(--forest); }
+
+/* CHALLENGE / SOLUTION GRID */
+.cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(13,31,20,0.1); margin: 32px 0; }
+.cs-item { background: var(--off-white); padding: 32px; }
+.cs-item-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; color: var(--sage); text-transform: uppercase; margin-bottom: 12px; }
+.cs-item-text { font-size: 15px; font-weight: 300; color: rgba(13,31,20,0.75); line-height: 1.7; }
+
+/* STRATEGY CARDS */
+.strategy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(13,31,20,0.1); margin: 32px 0; }
+.strategy-card { background: var(--off-white); padding: 28px 24px; transition: background 0.2s; }
+.strategy-card:hover { background: #edeae2; }
+.strategy-icon { width: 32px; height: 32px; border: 1px solid rgba(13,31,20,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.strategy-title { font-size: 14px; font-weight: 600; color: var(--forest); margin-bottom: 8px; }
+.strategy-desc { font-size: 13px; font-weight: 300; color: rgba(13,31,20,0.65); line-height: 1.6; }
+
+/* RESULTS SECTION */
+.results-bg { background: var(--forest); padding: 80px 40px; }
+.results-inner { max-width: 900px; margin: 0 auto; }
+.results-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 44px); color: var(--parchment); line-height: 1.15; margin-bottom: 48px; }
+.results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(168,213,181,0.1); margin-bottom: 48px; }
+.result-card { background: var(--forest); padding: 36px 28px; border: 1px solid rgba(168,213,181,0.08); }
+.result-num { font-family: var(--serif); font-size: 52px; color: var(--mint); line-height: 1; margin-bottom: 8px; }
+.result-label { font-size: 11px; font-weight: 500; letter-spacing: 2px; color: var(--sage); text-transform: uppercase; margin-bottom: 10px; }
+.result-desc { font-size: 13px; font-weight: 300; color: rgba(237,224,200,0.55); line-height: 1.6; }
+
+/* TOP POSTS */
+.posts-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; color: var(--sage); text-transform: uppercase; margin-bottom: 20px; }
+.post-list { display: flex; flex-direction: column; gap: 1px; }
+.post-item { background: rgba(26,77,46,0.3); border: 1px solid rgba(168,213,181,0.1); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.post-title { font-size: 14px; font-weight: 400; color: var(--parchment); line-height: 1.4; flex: 1; }
+.post-stat { text-align: right; flex-shrink: 0; }
+.post-stat-num { font-family: var(--serif); font-size: 24px; color: var(--mint); line-height: 1; }
+.post-stat-label { font-size: 10px; letter-spacing: 2px; color: var(--sage); }
+
+/* QUOTE */
+.quote-section { padding: 80px 40px; background: var(--moss); }
+.quote-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+.quote-mark { font-family: var(--serif); font-size: 80px; color: var(--mint); line-height: 0.5; margin-bottom: 24px; opacity: 0.4; }
+.quote-text { font-family: var(--serif); font-size: clamp(22px, 3vw, 32px); font-style: italic; color: var(--parchment); line-height: 1.4; margin-bottom: 28px; }
+.quote-attr { font-size: 12px; font-weight: 500; letter-spacing: 3px; color: var(--mint); text-transform: uppercase; }
+
+/* CTA */
+.cta-section { padding: 80px 40px; background: var(--dark); text-align: center; position: relative; overflow: hidden; }
+.cta-grid-bg {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(168,213,181,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(168,213,181,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.cta-inner { position: relative; z-index: 1; }
+.cta-label { font-size: 10px; font-weight: 600; letter-spacing: 5px; color: var(--sage); text-transform: uppercase; margin-bottom: 20px; }
+.cta-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 48px); color: var(--parchment); line-height: 1.15; margin-bottom: 16px; }
+.cta-title em { color: var(--mint); font-style: italic; }
+.cta-sub { font-size: 16px; font-weight: 300; color: rgba(237,224,200,0.5); margin-bottom: 36px; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+.btn { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--forest); background: var(--mint); padding: 16px 32px; text-decoration: none; transition: background 0.2s, transform 0.1s; }
+.btn:hover { background: var(--parchment); transform: translateY(-1px); }
+
+/* FOOTER */
+footer { background: var(--dark); border-top: 1px solid rgba(168,213,181,0.08); padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-logo { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--parchment); }
+.footer-link { font-size: 11px; color: var(--sage); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
+.footer-link:hover { color: var(--parchment); }
+
+/* DIVIDER */
+.divider { height: 1px; background: rgba(13,31,20,0.1); margin: 48px 0; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav, .hero, .body-wrap, .results-bg, .quote-section, .cta-section, footer { padding-left: 20px; padding-right: 20px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .cs-grid, .strategy-grid, .results-grid { grid-template-columns: 1fr; }
+  .post-item { flex-direction: column; align-items: flex-start; }
+  .post-stat { text-align: left; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-label { animation: fadeUp 0.6s ease 0.1s both; }
+.hero-title { animation: fadeUp 0.6s ease 0.2s both; }
+.hero-sub { animation: fadeUp 0.6s ease 0.3s both; }
+.hero-tags { animation: fadeUp 0.6s ease 0.4s both; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://signlmedia.vercel.app">
+    <svg width="40" height="26" viewBox="0 0 40 26">
+      <line x1="2" y1="22" x2="26" y2="22" stroke="#0D1F14" stroke-width="2" stroke-linecap="round"/>
+      <line x1="2" y1="15" x2="20" y2="15" stroke="#0D1F14" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+      <line x1="2" y1="8" x2="12" y2="8" stroke="#0D1F14" stroke-width="2" stroke-linecap="round" opacity="0.2"/>
+      <circle cx="31" cy="22" r="3.2" fill="none" stroke="#0D1F14" stroke-width="1.5"/>
+      <circle cx="31" cy="22" r="1.2" fill="#0D1F14"/>
+    </svg>
+    <div>
+      <span class="logo-text">SIGNL</span>
+      <span class="logo-sub">MEDIA</span>
+    </div>
+  </a>
+  <a href="https://signlmedia.vercel.app" class="nav-back">← Back to home</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-label">Case Study</div>
+    <h1 class="hero-title">
+      How Nick FarrenKopf went from<br>
+      <em>invisible to industry authority</em><br>
+      on LinkedIn.
+    </h1>
+    <p class="hero-sub">A founder with real expertise but zero online presence. We built the system. He became impossible to ignore.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">EDTECH FOUNDER</span>
+      <span class="hero-tag">LINKEDIN GROWTH</span>
+      <span class="hero-tag">PERSONAL BRAND</span>
+      <span class="hero-tag">90 DAYS</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">10k+</div>
+      <div class="stat-label">Monthly impressions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">400k</div>
+      <div class="stat-label">Industry interactions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Niche publications</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Major collaborations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Content themes built</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body-wrap">
+
+  <!-- OVERVIEW -->
+  <div class="section">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">A founder with real expertise.<br><em>No one knew who he was.</em></h2>
+    <p class="body-text">Nick FarrenKopf is an EdTech founder with years of experience in education innovation. He had the credibility, the insights, and the ideas. But his LinkedIn presence told a different story — low visibility, zero inbound, and content that was not reaching the people who needed to hear it.</p>
+    <p class="body-text">The problem was not effort. Nick was already showing up. The problem was a system. Without the right profile foundation, content strategy, and engagement approach, all that effort was disappearing into the void.</p>
+    <p class="body-text"><b>He came to SIGNL Media to fix that.</b></p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CHALLENGE / SOLUTION -->
+  <div class="section">
+    <div class="section-label">The brief</div>
+    <h2 class="section-title">The challenge and the solution.</h2>
+    <div class="cs-grid">
+      <div class="cs-item">
+        <div class="cs-item-label">Challenge</div>
+        <div class="cs-item-text">Low LinkedIn visibility and engagement. No consistent content system. Profile not positioned to convert visitors into followers or leads. Missing authority signals in the EdTech space.</div>
+      </div>
+      <div class="cs-item">
+        <div class="cs-item-label">Solution</div>
+        <div class="cs-item-text">A full LinkedIn growth system built from scratch. Strategic content, storytelling-led posts, network expansion through targeted engagement, and a profile rewrite that positioned Nick as the authority he already was.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STRATEGY -->
+  <div class="section">
+    <div class="section-label">What we built</div>
+    <h2 class="section-title">Three systems working together.</h2>
+    <p class="body-text">Most LinkedIn growth fails because it focuses on one thing. More posts. More connections. Better copy. We built all three layers simultaneously — which is why the results compounded fast.</p>
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="strategy-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0D1F14" stroke-width="1.2">
+            <rect x="2" y="3" width="12" height="10" rx="1"/>
+            <line x1="5" y1="7" x2="11" y2="7"/>
+            <line x1="5" y1="10" x2="9" y2="10"/>
+          </svg>
+        </div>
+        <div class="strategy-title">Educational content</div>
+        <div class="strategy-desc">Sharing industry insights, EdTech trends, and actionable knowledge to establish authority and add value to his target audience.</div>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0D1F14" stroke-width="1.2">
+            <path d="M8 2a3 3 0 0 1 3 3c0 2-3 5-3 5S5 7 5 5a3 3 0 0 1 3-3z"/>
+            <circle cx="8" cy="5" r="1" fill="#0D1F14"/>
+          </svg>
+        </div>
+        <div class="strategy-title">Storytelling posts</div>
+        <div class="strategy-desc">Crafting personal narratives, success stories, and engaging experiences to build relatability and authentic connection with his audience.</div>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0D1F14" stroke-width="1.2">
+            <rect x="1" y="3" width="6" height="5" rx="1"/>
+            <rect x="9" y="3" width="6" height="5" rx="1"/>
+            <rect x="1" y="10" width="6" height="3" rx="1"/>
+            <rect x="9" y="10" width="6" height="3" rx="1"/>
+          </svg>
+        </div>
+        <div class="strategy-title">Carousels and visuals</div>
+        <div class="strategy-desc">Presenting complex EdTech ideas in digestible, scroll-stopping carousel formats with eye-catching designs for maximum reach.</div>
+      </div>
+    </div>
+    <p class="body-text">Each content pillar served a different purpose. Educational posts built authority. Storytelling posts built trust and relatability. Carousels generated the highest reach and shares — pulling in audiences who had never seen Nick's profile before.</p>
+    <p class="body-text">On top of the content, we ran a daily engagement system — strategic comments on target accounts, connection requests to relevant founders and educators, and active network expansion within the EdTech and startup communities Nick wanted to be known in.</p>
+  </div>
+
+</div>
+
+<!-- RESULTS -->
+<section class="results-bg">
+  <div class="results-inner">
+    <h2 class="results-title">The results, in numbers.</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">10k+</div>
+        <div class="result-label">Monthly impressions</div>
+        <div class="result-desc">Consistent reach to decision-makers and industry leaders in the EdTech space every single month.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">400k</div>
+        <div class="result-label">Industry interactions</div>
+        <div class="result-desc">Meaningful conversations sparked through content and strategic network engagement across LinkedIn.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">3</div>
+        <div class="result-label">Major collaborations</div>
+        <div class="result-desc">Guest features, speaking invitations, and partnership opportunities secured through increased visibility and authority.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">10+</div>
+        <div class="result-label">Publication features</div>
+        <div class="result-desc">Authority established with shares and mentions in relevant niche publications within the EdTech industry.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">3</div>
+        <div class="result-label">Content themes</div>
+        <div class="result-desc">A structured content system built around three core pillars, each designed to reach a different segment of his audience.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">90</div>
+        <div class="result-label">Days to results</div>
+        <div class="result-desc">From zero visibility to consistent inbound and industry recognition in under three months of focused execution.</div>
+      </div>
+    </div>
+
+    <!-- TOP POSTS -->
+    <div class="posts-label">Top performing posts</div>
+    <div class="post-list">
+      <div class="post-item">
+        <div class="post-title">Bored Students? Forget Textbooks. It's Time to Reimagine Education.</div>
+        <div class="post-stat">
+          <div class="post-stat-num">6,842</div>
+          <div class="post-stat-label">IMPRESSIONS</div>
+        </div>
+      </div>
+      <div class="post-item">
+        <div class="post-title">From Tutoring Challenges to EdTech Solutions. Here's How My Journey Looks Like.</div>
+        <div class="post-stat">
+          <div class="post-stat-num">5,914</div>
+          <div class="post-stat-label">IMPRESSIONS</div>
+        </div>
+      </div>
+      <div class="post-item">
+        <div class="post-title">Why Educational Leaders Need to Act Now?</div>
+        <div class="post-stat">
+          <div class="post-stat-num">5,203</div>
+          <div class="post-stat-label">IMPRESSIONS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-inner">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">Shaping narratives, fostering influence, and building connections that spark industry-wide conversations.</p>
+    <div class="quote-attr">SIGNL Media — Built for Nick FarrenKopf</div>
+  </div>
+</section>
+
+<!-- WHAT THIS MEANS -->
+<div class="body-wrap">
+  <div class="section">
+    <div class="section-label">The takeaway</div>
+    <h2 class="section-title">What changed for Nick.</h2>
+    <p class="body-text">Before working with SIGNL Media, Nick had expertise that was not reaching the people who needed it. His LinkedIn profile was not working as a sales asset and his content was not building the kind of authority that opens doors.</p>
+    <p class="body-text">After 90 days of consistent execution, Nick was reaching thousands of decision-makers every month, securing collaboration opportunities he would not have had access to otherwise, and building a LinkedIn presence that actually reflected his level of expertise.</p>
+    <p class="body-text"><b>The mechanism was not complicated.</b> A positioned profile. A content system with clear pillars. Daily engagement that put him in front of the right people. Executed consistently, every single day. That is the SIGNL Media approach.</p>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-grid-bg"></div>
+  <div class="cta-inner">
+    <div class="cta-label">Ready to start</div>
+    <h2 class="cta-title">Want results like this<br>for <em>your agency?</em></h2>
+    <p class="cta-sub">Book a free 30-minute strategy call. We will look at your LinkedIn together and show you exactly what needs to change.</p>
+    <a href="https://signlmedia.vercel.app" class="btn">Book a free call</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SIGNL MEDIA</div>
+  <a href="https://www.linkedin.com/in/byahmad/" target="_blank" class="footer-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="2" y="2" width="20" height="20" rx="3"/>
+      <path d="M7 10v7M7 7v.01M12 17v-4c0-1.1.9-2 2-2s2 .9 2 2v4M12 10v7"/>
+    </svg>
+    linkedin.com/in/byahmad
+  </a>
+</footer>
+
+</body>
+</html>
